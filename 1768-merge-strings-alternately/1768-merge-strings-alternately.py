@@ -12,12 +12,8 @@ class Solution(object):
             merge.append(word1[i])
             merge.append(word2[i])
             i += 1
-        if len(word1) < len(word2):
-            for ch in word2[i:]:
-                merge.append(ch)
-        elif len(word1) > len(word2):
-            for ch in word1[i:]:
-                merge.append(ch)
+        merge.append(word1[i:])
+        merge.append(word2[i:])
         return "".join(merge)
 
 # Synced seamlessly with LeetHub Pro
