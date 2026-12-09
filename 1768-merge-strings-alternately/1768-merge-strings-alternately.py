@@ -8,7 +8,7 @@ class Solution(object):
         i = 0
         merge = []
 
-        while i < min(len(word1), len(word2)):
+        while i < len(word1) and i < len(word2):
             merge.append(word1[i])
             merge.append(word2[i])
             i += 1
