@@ -7,14 +7,18 @@ class Solution(object):
         :rtype: List[int]
         """
         # sliding window: if next one(out of window) is closer, throw away the left one in window
-        window = deque()
-        for i in range(k):
-            window.append(arr[i])
-        for i in range(k, len(arr)):
-            if arr[i] - x < x - window[0]:
-                window.popleft()
-                window.append(arr[i])
-        return list(window)
+        # find the start point of the window
+        l, r = 0, len(arr) - k - 1
+        start = len(arr) - k
+
+        while l <= r:
+            mid = (l + r) // 2
+            if x - arr[mid] <= arr[mid + k] - x:
+                start = mid
+                r = mid - 1
+            else:
+                l = mid + 1
+        return arr[start:start + k]
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
