@@ -5,15 +5,15 @@ class Solution(object):
         :rtype: int
         """
         l, r = 0, len(arr) - 2
-        res = 0
+        index = r
         while l <= r:
             mid = (l + r) // 2
-            if arr[mid] > arr[mid + 1]:
-                res = mid
+            if arr[mid] >= arr[mid + 1]:
+                index = mid
                 r = mid - 1
             else:
                 l = mid + 1
-        return res
+        return index
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
