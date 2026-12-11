@@ -6,7 +6,6 @@ class Solution(object):
         :rtype: int
         """
         l, r = 0, len(nums) - 1
-        index = -1
         while l <= r:
             mid = (l + r) // 2
             if nums[mid] == target:
