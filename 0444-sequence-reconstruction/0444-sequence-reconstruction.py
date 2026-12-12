@@ -5,26 +5,24 @@ class Solution(object):
         :type sequences: List[List[int]]
         :rtype: bool
         """
-        n = len(nums)
         graph = defaultdict(list)
-        ingraph = [0] * (n + 1)#index:1...n
-
-        for seq in sequences:
-            for u, v in zip(seq, seq[1:]):
-                graph[u].append(v)
-                ingraph[v] += 1
-        
-        q = deque([i for i in range(1, n + 1) if ingraph[i] == 0])
-        res = []
-        while len(q) == 1:
+        pre = [0] * (len(nums) + 1)
+        for s in sequences:
+            for i in range(len(s) - 1):
+                graph[s[i]].append(s[i + 1]) 
+                pre[s[i + 1]] += 1
+        q = deque([i for i in range(1, len(nums) + 1) if pre[i] == 0])
+        if len(q) == 0:
+            return False
+        while q:
+            if len(q) > 1:
+                return False
             tmp = q.popleft()
-            res.append(tmp)
-            for num in graph[tmp]:
-                ingraph[num] -= 1
-                if ingraph[num] == 0:
-                    q.append(num)
-        
-        return res == nums
+            for c in graph[tmp]:
+                pre[c] -= 1
+                if pre[c] == 0:
+                    q.append(c)
+        return True
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
