@@ -5,15 +5,14 @@ class Solution(object):
         :type prerequisites: List[List[int]]
         :rtype: List[int]
         """
-        graph = defaultdict(list)#not [] but list
+        graph = defaultdict(list)
         pre = [0] * numCourses
-
-        for a, b in prerequisites:
-            graph[b].append(a)#[pre_course, course]
+        for a,b in prerequisites:
+            graph[b].append(a)
             pre[a] += 1
         
-        q = deque([i for i in range(len(pre)) if pre[i] == 0])
         take = []
+        q = deque([i for i in range(numCourses) if pre[i] == 0])
         while q:
             tmp = q.popleft()
             take.append(tmp)
