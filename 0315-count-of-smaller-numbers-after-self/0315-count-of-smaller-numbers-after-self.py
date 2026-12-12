@@ -4,37 +4,39 @@ class Solution(object):
         :type nums: List[int]
         :rtype: List[int]
         """
-        res = [0] * len(nums)
-
-        def merge_sort(arr):#arr: [val, inital_index]
+        # 5261 merge sort + record j(j num < i)
+        # 25 - i
+        # 16 - j
+        count = [0] * len(nums)
+        def merge(arr):#arr:[(val, index),...]
             if len(arr) <= 1:
                 return arr
+
             mid = len(arr) // 2
-            l = merge_sort(arr[:mid])
-            r = merge_sort(arr[mid:])
+            l = merge(arr[:mid])
+            r = merge(arr[mid:])
 
-            merge = []
-            i, j = 0, 0
+            i = j = 0
+            merged = []
             while i < len(l) and j < len(r):
-                if r[j][0] < l[i][0]:
-                    merge.append(r[j])
-                    j += 1
-                else:
-                    res[l[i][1]] += j
-                    merge.append(l[i])
+                if l[i][0] <= r[j][0]:#when l=r, l go first, r could not be added into count(strictly small)
+                    count[l[i][1]] += j
+                    merged.append(l[i])
                     i += 1
-            
-            while i < len(l):#if left part remain, repeat until reach the end
-                res[l[i][1]] += j
-                merge.append(l[i])
+                else:
+                    merged.append(r[j])
+                    j += 1
+            # leftover left side
+            while i < len(l):
+                count[l[i][1]] += j
+                merged.append(l[i])
                 i += 1
-            # if right part remain, just append them
-            merge.extend(r[j:])
-            return merge
+            # leftover right side
+            merged.extend(r[j:])#一个个加上去extend
+            return merged
         
-        merge_sort([[val, index] for index, val in enumerate(nums)])
-        return res
-
+        merge([(num, i) for i, num in enumerate(nums)])
+        return count
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
