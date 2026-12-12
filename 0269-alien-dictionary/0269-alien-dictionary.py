@@ -12,7 +12,7 @@ class Solution(object):
         # initialize
         for i in range(len(words) - 1):
             w1, w2 = words[i], words[i + 1]
-            if w1 > w2 and w1.startswith(w2):
+            if len(w1) > len(w2) and w1.startswith(w2):
                 return ""
             for j in range(min(len(w1), len(w2))):
                 if w1[j] != w2[j]:
