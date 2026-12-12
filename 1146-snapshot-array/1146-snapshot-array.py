@@ -5,7 +5,7 @@ class SnapshotArray(object):
         :type length: int
         """
         self.history = [[(0, 0)] for _ in range(length)]
-        self.snap_id = 0
+        self.snapshot = 0
 
     def set(self, index, val):
         """
@@ -13,17 +13,18 @@ class SnapshotArray(object):
         :type val: int
         :rtype: None
         """
-        if self.history[index][-1][0] == self.snap_id:
-            self.history[index][-1] = (self.snap_id, val)
+        # set(2, 3) set(2, 4) in same snapshot
+        if self.history[index][-1][0] == self.snapshot:
+            self.history[index][-1] = (self.snapshot, val)
         else:
-            self.history[index].append((self.snap_id, val))
+            self.history[index].append((self.snapshot, val))
 
     def snap(self):
         """
         :rtype: int
         """
-        self.snap_id += 1
-        return self.snap_id - 1
+        self.snapshot += 1
+        return self.snapshot - 1
 
     def get(self, index, snap_id):
         """
