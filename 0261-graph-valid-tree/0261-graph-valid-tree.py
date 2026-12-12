@@ -5,11 +5,13 @@ class Solution(object):
         :type edges: List[List[int]]
         :rtype: bool
         """
-        #1.how many edges -> is it link
+        # valid tree need: 
+        # 1.no ring(edge = node - 1); 
+        # 2.every node can be reached(bfs, visited set)
+
         if len(edges) != n - 1:
             return False
         
-        #2.is it visited?
         graph = defaultdict(list)
         for a, b in edges:
             graph[a].append(b)
@@ -19,10 +21,10 @@ class Solution(object):
         q = deque([0])
         while q:
             tmp = q.popleft()
-            for num in graph[tmp]:
-                if num not in visited:
-                    q.append(num)
-                    visited.add(num)
+            for node in graph[tmp]:
+                if node not in visited:
+                    visited.add(node)
+                    q.append(node)
         return len(visited) == n
 
 # Synced seamlessly with LeetHub Pro
