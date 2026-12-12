@@ -11,8 +11,8 @@ class Solution(object):
             graph[b].append(a)
             pre[a] += 1
         
-        q = deque([i for i in range(len(pre)) if pre[i] == 0])
         take = 0
+        q = deque([i for i in range(numCourses) if pre[i] == 0])
         while q:
             tmp = q.popleft()
             take += 1
@@ -20,7 +20,7 @@ class Solution(object):
                 pre[c] -= 1
                 if pre[c] == 0:
                     q.append(c)
-        return True if take == numCourses else False
+        return take == numCourses
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
