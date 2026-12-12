@@ -13,17 +13,19 @@ class Solution(object):
         :rtype: Node
         """
         if not node:
-            return
-        clone = {node: Node(node.val)}
+            return None
+        clone = {node: Node(node.val)}# also work as visited
         q = deque([node])
         while q:
-            cur = q.popleft()
-            for n in cur.neighbors:
-                if n not in clone:
-                    clone[n] = Node(n.val)
-                    q.append(n)
-                clone[cur].neighbors.append(clone[n])
+            tmp = q.popleft()# the node we haven't visited
+            for nb in tmp.neighbors:
+                if nb not in clone:# if we haven't seen tmp's neighbor
+                    clone[nb] = Node(nb.val)
+                    q.append(nb)
+                # build the edge with new node
+                clone[tmp].neighbors.append(clone[nb])
         return clone[node]
+
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
