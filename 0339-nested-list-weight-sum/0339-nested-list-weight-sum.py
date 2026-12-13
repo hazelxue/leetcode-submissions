@@ -58,7 +58,7 @@ class Solution(object):
                 if tmp.isInteger():
                     res += tmp.getInteger() * step
                 else:
-                    q.extend(tmp.getList())
+                    q.extend(tmp.getList())# [3, [4, 5]] -> 3, [4, 5], using extend not append
             step += 1
         return res
 
