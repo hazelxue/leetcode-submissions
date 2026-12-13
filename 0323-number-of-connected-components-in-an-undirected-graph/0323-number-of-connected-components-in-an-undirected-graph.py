@@ -5,20 +5,29 @@ class Solution(object):
         :type edges: List[List[int]]
         :rtype: int
         """
-        father = list(range(n))
-
-        def find(u):
-            if father[u] != u:
-                father[u] = find(father[u])
-            return father[u]
-        
-        count = n
+        res = 0
+        visited = set()
+        graph = defaultdict(list)
         for a, b in edges:
-            ra, rb = find(a), find(b)
-            if ra != rb:
-                count -= 1
-                father[rb] = father[ra]
-        return count
+            graph[a].append(b)
+            graph[b].append(a)
+
+        def bfs(i):# make this connected componects visited
+            q = deque([i])
+            while q:
+                tmp = q.popleft()
+                for n in graph[tmp]:
+                    if n not in visited:
+                        visited.add(n)
+                        q.append(n)
+
+
+        for i in range(n):
+            if i not in visited:
+                res += 1
+                visited.add(i)
+                bfs(i)
+        return res
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
