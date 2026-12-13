@@ -6,18 +6,23 @@ class Solution(object):
         """
         m, n = len(grid), len(grid[0])
         island = 0
+
+        def bfs(a,b):#sink island "1"->"0"
+            q = deque([(a, b)])
+            dir_ = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+            while q:
+                i, j = q.popleft()
+                for nx, ny in dir_:
+                    x, y = i + nx, j + ny
+                    if 0 <= x < m and 0 <= y < n and grid[x][y] == "1":
+                        grid[x][y] = "0"
+                        q.append((x, y))
+
         for i in range(m):
             for j in range(n):
                 if grid[i][j] == "1":
                     island += 1
-                    q = deque([(i, j)])
-                    grid[i][j] = "0"
-                    while q:
-                        r, c = q.popleft()
-                        for x, y in [(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)]:
-                            if 0 <= x < m and 0 <= y < n and grid[x][y] == "1":
-                                q.append((x, y))
-                                grid[x][y] = "0"
+                    bfs(i, j)
         return island
 
 # Synced seamlessly with LeetHub Pro
