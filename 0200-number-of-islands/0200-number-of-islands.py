@@ -9,6 +9,7 @@ class Solution(object):
 
         def bfs(a,b):#sink island "1"->"0"
             q = deque([(a, b)])
+            grid[a][b] = "0"
             dir_ = [(0, 1), (1, 0), (0, -1), (-1, 0)]
             while q:
                 i, j = q.popleft()
