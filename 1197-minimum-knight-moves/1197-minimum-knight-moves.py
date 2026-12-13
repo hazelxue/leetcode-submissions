@@ -5,21 +5,20 @@ class Solution(object):
         :type y: int
         :rtype: int
         """
+        q = deque([(0, 0, 0)])#(i, j, step)
         visited = {(0, 0)}
-        q = deque([(0, 0, 0)])#(x, y, step)
-        directions = [(2, 1), (1, 2), (-2, -1), (-1, -2), (-2, 1), (-1, 2), (2, -1), (1, -2)]
-        x, y = abs(x), abs(y)
+        dir_ = [(2, 1), (1, 2), (-2, 1), (-1, 2), (2, -1), (1, -2), (-2, -1), (-1, -2)]
 
         while q:
-            nx, ny, step = q.popleft()
-            if nx == x and ny == y:
+            i, j, step = q.popleft()
+            if i == abs(x) and j == abs(y):
                 return step
-            for a, b in directions:
-                i, j = nx + a, ny + b
-                if -2 <= i and -2 <= j and (i, j) not in visited:
-                    visited.add((i, j))
-                    q.append([i, j, step + 1])
-            
+            for nx, ny in dir_:
+                ni, nj = i + nx, j + ny
+                if ni >= -2 and nj >= -2 and (ni, nj) not in visited:
+                    q.append((ni, nj, step + 1))
+                    visited.add((ni, nj))
+
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
