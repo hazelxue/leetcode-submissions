@@ -47,18 +47,20 @@ class Solution(object):
         :type nestedList: List[NestedInteger]
         :rtype: int
         """
-        total = 0
-        level = 1
+
+        res = 0
         q = deque(nestedList)
+        step = 1
+        
         while q:
             for i in range(len(q)):
                 tmp = q.popleft()
                 if tmp.isInteger():
-                    total += tmp.getInteger() * level
+                    res += tmp.getInteger() * step
                 else:
                     q.extend(tmp.getList())
-            level += 1
-        return total
+            step += 1
+        return res
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
