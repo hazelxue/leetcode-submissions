@@ -10,22 +10,23 @@ class Solution(object):
         :type root: Optional[TreeNode]
         :rtype: List[int]
         """
+        if not root:
+            return []
+        
+        q = deque([root])
         res = []
-        def dfs(node, depth):
-            if not node:
-                return
-            #middle
-            if depth == len(res):
-                res.append(node.val)#first val in this depth
-            else:
-                if node.val > res[depth]:
-                    res[depth] = node.val
-            #left
-            dfs(node.left, depth + 1)
-            #right
-            dfs(node.right, depth + 1)
-        dfs(root, 0)
+        while q:
+            level_max = float('-inf')
+            for i in range(len(q)):
+                tmp = q.popleft()
+                if tmp.left:
+                    q.append(tmp.left)
+                if tmp.right:
+                    q.append(tmp.right)
+                level_max = max(level_max, tmp.val)
+            res.append(level_max)
         return res
+                
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
