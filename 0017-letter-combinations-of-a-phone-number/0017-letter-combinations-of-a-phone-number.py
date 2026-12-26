@@ -20,17 +20,16 @@ class Solution(object):
         path = []
         res = []
 
-        def backtracking(index):
-            if len(digits) == index:
-                res.append("".join(path))
+        def dfs(x):# x = which index is the next one(3, 4...)
+            if len(path) == len(digits):
+                res.append("".join(path[:]))
                 return
-            letter = letter_map[int(digits[index])]
-            for ch in letter:
-                path.append(ch)
-                backtracking(index + 1)
+            for i in range(len(letter_map[int(digits[x])])):
+                path.append(letter_map[int(digits[x])][i])
+                dfs(x + 1)
                 path.pop()
         
-        backtracking(0)
+        dfs(0)
         return res
 
 # Synced seamlessly with LeetHub Pro
