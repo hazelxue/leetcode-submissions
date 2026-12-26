@@ -5,26 +5,26 @@ class Solution(object):
         :type target: int
         :rtype: List[List[int]]
         """
-        candidates.sort()
+        candidates.sort()# elements on the same level cannot be duplicate
         path = []
         res = []
 
-        def backtracking(start_index, sum_):
+        def dfs(start_index, sum_):
             if sum_ == target:
                 res.append(path[:])
                 return
             for i in range(start_index, len(candidates)):
-                if i > start_index and candidates[i] == candidates[i - 1]:
-                    continue
+                # prune
                 if sum_ + candidates[i] > target:
                     break
+                if i > start_index and candidates[i] == candidates[i - 1]:
+                    continue
                 path.append(candidates[i])
-                backtracking(i + 1, sum_ + candidates[i])
+                dfs(i + 1, sum_ + candidates[i])
                 path.pop()
         
-        backtracking(0, 0)
+        dfs(0, 0)
         return res
-
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
