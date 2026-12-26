@@ -6,46 +6,33 @@ class Solution(object):
         :type queries: List[List[str]]
         :rtype: List[float]
         """
-        # "abc" so we cound not use list, but dict
-        father = {}
-        weight = {}#weight[x] = x / father[x]
+        # build graph
+        graph = defaultdict(dict)
+        for i, (a, b) in enumerate(equations):
+            graph[a][b] = values[i]
+            graph[b][a] = 1.0 / values[i]
+        
+        # bfs
+        def bfs(a, b):
+            if a not in graph or b not in graph:
+                return -1.0
+            q = deque([(a, 1)])
+            visited = {a}
+            while q:
+                x, val = q.popleft()
+                if x == b:
+                    return val
+                for y in graph[x]:
+                    if y not in visited:
+                        q.append((y, val * graph[x][y]))
+                        visited.add(y)
+            return -1.0
 
-        def add(x):#initialize
-            if x not in father:
-                father[x] = x
-                weight[x] = 1
-
-        def find(x):# find root with path compression
-            if father[x] != x:
-                p = father[x]
-                root = find(p)
-                weight[x] *= weight[p]#update weight to x / root( = x/p * p/root)
-                father[x] = root
-            return father[x]
-        
-        def union(a, b, k):# record a / b = k
-            ra, rb = find(a), find(b)
-            if ra == rb:
-                return
-            father[ra] = rb
-            # weight[ra] = (ra / a) * (a / b) * (b / rb) 
-            # = (1 / weight[a]) * k * weight[b]
-            weight[ra] = k * weight[b] / weight[a]
-        
-        for (a, b), k in zip(equations, values):
-            add(a)
-            add(b)
-            union(a, b, k)
-        
+        # run bfs
         res = []
-        for x, y in queries:
-            if x not in father or y not in father or find(x) != find(y):
-                res.append(-1.0)
-            else:
-                # same root: x/y = (x/root) / (y/root)
-                res.append(weight[x] / weight[y])
+        for q in queries:
+            res.append(bfs(q[0], q[1]))
         return res
-
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
