@@ -5,19 +5,19 @@ class Solution(object):
         :rtype: List[List[int]]
         """
         path = []
-        result = []
+        res = []
         
-        def backtracking(nums, start_index):
-            result.append(path[:])
+        def dfs(start_index):
+            res.append(path[:])
             if start_index >= len(nums):
                 return
             for i in range(start_index, len(nums)):
                 path.append(nums[i])
-                backtracking(nums, i + 1)# not start_index + 1
+                dfs(i + 1)
                 path.pop()
         
-        backtracking(nums, 0)
-        return result
+        dfs(0)
+        return res
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
