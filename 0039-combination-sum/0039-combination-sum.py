@@ -5,22 +5,25 @@ class Solution(object):
         :type target: int
         :rtype: List[List[int]]
         """
+        candidates.sort()
         path = []
         res = []
 
-        def backtracking(candidates, target, start_index, sum_):
-
+        def dfs(sum_, start_index):
             if sum_ == target:
                 res.append(path[:])
                 return
-            elif sum_ > target:
-                return
+            
             for i in range(start_index, len(candidates)):
+                sum_ += candidates[i]
+                if sum_ > target:
+                    break
                 path.append(candidates[i])
-                backtracking(candidates, target, i, sum_ + path[-1])
+                dfs(sum_, i)
+                sum_ -= candidates[i]
                 path.pop()
         
-        backtracking(candidates, target, 0, 0)
+        dfs(0, 0)
         return res
 
 # Synced seamlessly with LeetHub Pro
