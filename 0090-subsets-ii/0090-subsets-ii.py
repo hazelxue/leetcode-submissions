@@ -4,22 +4,27 @@ class Solution(object):
         :type nums: List[int]
         :rtype: List[List[int]]
         """
+        # elements on the same level can't be duplicate
+        # []
+        # 1 2 2(false)
         nums.sort()
         path = []
-        result = []
+        res = []
 
-        def backtracking(nums, start_index):
-            result.append(path[:])
+        def dfs(start_index):
+            res.append(path[:])
             if start_index >= len(nums):
                 return
             for i in range(start_index, len(nums)):
                 if i > start_index and nums[i] == nums[i - 1]:
                     continue
                 path.append(nums[i])
-                backtracking(nums, i + 1)
+                dfs(i + 1)
                 path.pop()
-        backtracking(nums, 0)
-        return result
+        
+        dfs(0)
+        return res
+
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
