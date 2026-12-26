@@ -4,12 +4,13 @@ class Solution(object):
         :type nums: List[int]
         :rtype: List[List[int]]
         """
+        # 1 2 3 3(no) no duplicate elements on the same level(dfs)
         nums.sort()
+        visited = [False] * len(nums)
         path = []
         res = []
-        visited = [False] * len(nums)
 
-        def backtracking():
+        def dfs():
             if len(path) == len(nums):
                 res.append(path[:])
                 return
@@ -18,15 +19,14 @@ class Solution(object):
                     continue
                 if i > 0 and not visited[i - 1] and nums[i] == nums[i - 1]:
                     continue
-                path.append(nums[i])
                 visited[i] = True
-                backtracking()
+                path.append(nums[i])
+                dfs()
                 path.pop()
                 visited[i] = False
         
-        backtracking()
+        dfs()
         return res
-
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
