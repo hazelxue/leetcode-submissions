@@ -5,29 +5,26 @@ class Solution(object):
         :type s2: str
         :rtype: bool
         """
-        if len(s1) > len(s2):
+        n, m = len(s1), len(s2)
+        if n > m:
             return False
         
         need = [0] * 26
-        for s in s1:
-            idx = ord(s) - ord('a')
-            need[idx] += 1
-        
         window = [0] * 26
-        for i in range(len(s1)):
-            idx = ord(s2[i]) - ord('a')
-            window[idx] += 1
+        for i in range(n):
+            need[ord(s1[i]) - ord('a')] += 1
+            window[ord(s2[i]) - ord('a')] += 1
         
-        start = 0
-        while start + len(s1) < len(s2):
+        if need == window:
+            return True
+        
+        # right side of window
+        for j in range(n, m):
+            window[ord(s2[j]) - ord('a')] += 1
+            window[ord(s2[j - n]) - ord('a')] -= 1
             if window == need:
                 return True
-            idx1 = ord(s2[start]) - ord('a')
-            window[idx1] -= 1
-            idx2 = ord(s2[start + len(s1)]) - ord('a')
-            window[idx2] += 1
-            start += 1
-        return window == need
+        return False
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
