@@ -11,6 +11,7 @@ class Solution(object):
                 return
             if len(path) == n * 2:
                 res.append("".join(path))
+                return
             path.append('(')
             dfs(l + 1, r)
             path.pop()
