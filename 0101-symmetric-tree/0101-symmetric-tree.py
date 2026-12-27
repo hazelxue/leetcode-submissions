@@ -10,17 +10,17 @@ class Solution(object):
         :type root: Optional[TreeNode]
         :rtype: bool
         """
-        def dfs(left, right):
-            if not left and not right:
+        def dfs(l, r):
+            if not l and not r:
                 return True
-            elif not left or not right:
+            elif not l or not r:
                 return False
-            elif left.val != right.val:
+            elif l.val != r.val:
                 return False
             
-            l = dfs(left.left, right.right)
-            r = dfs(left.right, right.left)
-            return l and r
+            bool1 = dfs(l.left, r.right)
+            bool2 = dfs(l.right, r.left)
+            return bool1 and bool2
         
         return dfs(root.left, root.right)
 
