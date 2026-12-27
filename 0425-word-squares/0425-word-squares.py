@@ -10,7 +10,7 @@ class Solution(object):
         # l a d y
         prefix_dic = defaultdict(list)
         for w in words:
-            for i in range(len(w)):
+            for i in range(len(w)):# i = 0,1,2,3 "" "b" "ba" "bal"
                 prefix_dic[w[:i]].append(w)
 
         res = []
