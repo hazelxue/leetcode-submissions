@@ -4,21 +4,21 @@ class Solution(object):
         :type s: str
         :rtype: List[List[str]]
         """
+        res = []
         path = []
-        result = []
 
-        def dfs(i):#从index开始切是不是回文
+        def dfs(i):
             if i == len(s):
-                result.append(path[:])
+                res.append(path[:])
                 return
             for j in range(i + 1, len(s) + 1):
-                w = s[i : j]
-                if w == w[::-1]:
-                    path.append(w)
+                if s[i:j] == s[i:j][::-1]:
+                    path.append(s[i:j])
                     dfs(j)
                     path.pop()
+        
         dfs(0)
-        return result
+        return res
 
 
 # Synced seamlessly with LeetHub Pro
