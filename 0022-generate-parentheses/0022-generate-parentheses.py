@@ -4,24 +4,19 @@ class Solution(object):
         :type n: int
         :rtype: List[str]
         """
-        path = []
         res = []
+        path = []
         def dfs(l, r):
-            if r > l or l > n:
-                return None
-            
+            if r > l or l > n or r > n:
+                return
             if len(path) == n * 2:
                 res.append("".join(path))
-                return
-
             path.append('(')
             dfs(l + 1, r)
             path.pop()
-
-            path.append(')')
+            path.append(")")
             dfs(l, r + 1)
             path.pop()
-
         
         dfs(0, 0)
         return res
