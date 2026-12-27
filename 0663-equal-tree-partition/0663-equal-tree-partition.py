@@ -10,21 +10,19 @@ class Solution(object):
         :type root: Optional[TreeNode]
         :rtype: bool
         """
-        sum_ = []
+        res = []
         def dfs(node):
             if not node:
                 return 0
-            #后序
+
             l = dfs(node.left)
             r = dfs(node.right)
-            sum_.append(node.val + l + r)
-
-            return node.val + l + r
+            sum_subtree = l + r + node.val
+            res.append(sum_subtree)
+            return sum_subtree
         
         dfs(root)
-        if sum_[-1] / 2.0 in sum_[: -1]:#不能包含最后一位，他自己是整棵树，2.0避免了是奇数的情况
-            return True
-        return False
+        return res[-1] / 2.0 in res[:-1]
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
