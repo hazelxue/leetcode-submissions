@@ -6,42 +6,53 @@ class Solution(object):
         :type wordList: List[str]
         :rtype: List[List[str]]
         """
+        # abc
+        #  |
+        # aoc
+        #  |  \
+        # boc - eoc
+        #  |     /
+        # xxx
+
         wordset = set(wordList)
         if endWord not in wordset:
             return []
 
-        #1.bfs
-        graph = defaultdict(list)
+        # bfs
         layer = {beginWord}
-        wordset -= layer
-        found = False
+        wordset.discard(beginWord)
+        seen = False
+        parent = defaultdict(list)
 
-        while layer and not found:
+        while layer and not seen:
             next_layer = set()
-            for u in layer:
-                for k in range(len(u)):
-                    for x in "abcdefghijklmnopqrstuvwxyz":
-                        v = u[:k] + x + u[k + 1:]
-                        if v in wordset:
-                            next_layer.add(v)
-                            graph[v].append(u)
-                        if v == endWord:#先加入结果再判断，还是都可以？
-                            found = True
+            for word in layer:
+                for i in range(len(word)):
+                    for ch in "abcdefghijklmnopqrstuvwxyz":
+                        w = word[:i] + ch + word[i + 1:]
+                        if w == endWord:
+                            seen = True
+                        if w in wordset:
+                            parent[w].append(word)
+                            next_layer.add(w)
             wordset -= next_layer
             layer = next_layer
         
-        #2.dfs
+        if not seen:
+            return []
+        
+        # dfs
         res = []
         path = [endWord]
-        
         def dfs(word):
             if word == beginWord:
-                res.append(path[:][::-1])
+                res.append(path[::-1])
                 return
-            for u in graph[word]:
-                path.append(u)
-                dfs(u)
+            for p in parent[word]:
+                path.append(p)
+                dfs(p)
                 path.pop()
+        
         dfs(endWord)
         return res
 
