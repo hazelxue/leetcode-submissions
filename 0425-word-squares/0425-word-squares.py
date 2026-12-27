@@ -4,25 +4,29 @@ class Solution(object):
         :type words: List[str]
         :rtype: List[List[str]]
         """
-        n = len(words[0])
-        prefix = defaultdict(list)
+        # b a l l
+        # a r e a
+        # l e a d
+        # l a d y
+        prefix_dic = defaultdict(list)
         for w in words:
-            for i in range(n):
-                prefix[w[:i]].append(w)
-        
-        path = []
+            for i in range(len(w)):
+                prefix_dic[w[:i]].append(w)
+
         res = []
-        def dfs(step):
-            if len(path) == n:
+        path = []
+        def dfs():
+            if len(path) == len(words[0]):
                 res.append(path[:])
                 return
-            
-            pre = "".join(word[step] for word in path)
-            for x in prefix[pre]:
-                path.append(x)
-                dfs(step + 1)
+            n = len(path)
+            prefix = "".join(p[n] for p in path)
+            for w in prefix_dic[prefix]:
+                path.append(w)
+                dfs()
                 path.pop()
-        dfs(0)
+        
+        dfs()
         return res
 
 # Synced seamlessly with LeetHub Pro
