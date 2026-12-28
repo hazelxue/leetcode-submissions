@@ -5,33 +5,32 @@ class Solution(object):
         :type s: str
         :rtype: bool
         """
-        ch_to_word = {}
-        used = set()
+        ch_to_w = {}
+        w_to_ch = {}
+        m, n = len(pattern), len(s)
 
-        def dfs(i, j):
-            if i == len(pattern) and j == len(s):
-                return True#最内层的return值，也叫终止条件
-            if i == len(pattern) or j == len(s):
+        def dfs(i, j):# can pattern[i:] and s[j:] match?
+            if i == m and j == n:
+                return True
+            if i == m or j == n:
                 return False
-            
-            p = pattern[i]
-            #case1
-            if p in ch_to_word:
-                if s.startswith(ch_to_word[p], j):
-                    return dfs(i + 1, j + len(ch_to_word[p]))
-                return False
-            
-            #case2
-            for k in range(j + 1, len(s) + 1):
-                w = s[j: k]
-                if w in used:
+
+            # case 1: already in dict
+            ch = pattern[i]
+            if ch in ch_to_w:
+                return s.startswith(ch_to_w[ch], j) and dfs(i + 1, j + len(ch_to_w[ch]))
+
+            # case 2: haven't seen before
+            for k in range(j + 1, n + 1): #[,)
+                w = s[j:k]
+                if w in w_to_ch:
                     continue
-                ch_to_word[p] = w
-                used.add(w)
+                ch_to_w[ch] = w
+                w_to_ch[w] = ch
                 if dfs(i + 1, k):
-                    return True#层层向外汇报true，最终（0,0）这里会收到true的大结果
-                del ch_to_word[p]
-                used.remove(w)
+                    return True
+                del ch_to_w[ch]
+                del w_to_ch[w]
             return False
         
         return dfs(0, 0)
