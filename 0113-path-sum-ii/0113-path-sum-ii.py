@@ -11,26 +11,29 @@ class Solution(object):
         :type targetSum: int
         :rtype: List[List[int]]
         """
-        path = []
+        # sum, path
+        if not root:
+            return []
+        path = [root.val]
         res = []
 
         def dfs(node, sum_):
-            #end
             if not node:
                 return
-            #middle, collect res
-            path.append(node.val)
-            sum_ = sum_ + node.val
             
-            if sum_ == targetSum and not node.left and not node.right:   
-                res.append(path[:])# do not return before pop(), in recursion every append need pop
-
-            #left
-            dfs(node.left, sum_)
-            #right
-            dfs(node.right, sum_)
-            path.pop()
-
+            sum_ += node.val
+            if not node.left and not node.right and sum_ == targetSum:
+                res.append(path[:])
+            
+            if node.left:
+                path.append(node.left.val)
+                dfs(node.left, sum_)
+                path.pop()
+            if node.right:
+                path.append(node.right.val)
+                dfs(node.right, sum_)
+                path.pop()
+        
         dfs(root, 0)
         return res
 
