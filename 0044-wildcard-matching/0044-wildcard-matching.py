@@ -5,20 +5,19 @@ class Solution(object):
         :type p: str
         :rtype: bool
         """
+        # s
+        # p: ? *
+
         m, n = len(s), len(p)
-        dp = [[False] * (n + 1) for i in range(m + 1)]
+        dp = [[False] * (n + 1) for _ in range(m + 1)]
         dp[m][n] = True
 
         for i in range(m, -1, -1):
-            for j in range(n - 1, -1, -1):#do not start from n
-                if p[j] == '*':
-                    dp[i][j] = dp[i][j + 1] or (i < m and dp[i + 1][j])
+            for j in range(n - 1, -1, -1):
+                if p[j] == '*':# match blank, ch, chs
+                    dp[i][j] = (i < m and dp[i + 1][j]) or dp[i][j + 1]
                 else:
-                    dp[i][j] = (
-                        i < m
-                        and (p[j] == '?' or p[j] == s[i])
-                        and dp[i + 1][j + 1]
-                    )
+                    dp[i][j] = i < m and dp[i + 1][j + 1] and (p[j] == '?' or p[j] == s[i])
         
         return dp[0][0]
 
