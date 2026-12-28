@@ -1,4 +1,3 @@
-# Definition for a binary tree node.
 # class TreeNode(object):
 #     def __init__(self, val=0, left=None, right=None):
 #         self.val = val
@@ -12,27 +11,29 @@ class Solution(object):
         """
         self.prev = None
         self.count = 0
+
         self.max_count = 0
         self.res = []
 
         def dfs(node):
             if not node:
                 return
-            dfs(node.left)#left
+            dfs(node.left)
 
-            #middle
+            # middle
             if node.val == self.prev:
                 self.count += 1
             else:
                 self.count = 1
+                self.prev = node.val
+            
             if self.count > self.max_count:
                 self.max_count = self.count
                 self.res = [node.val]
             elif self.count == self.max_count:
                 self.res.append(node.val)
-            self.prev = node.val
-            
-            dfs(node.right)#right
+
+            dfs(node.right)
         
         dfs(root)
         return self.res
