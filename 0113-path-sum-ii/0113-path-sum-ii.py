@@ -12,9 +12,7 @@ class Solution(object):
         :rtype: List[List[int]]
         """
         # sum, path
-        if not root:
-            return []
-        path = [root.val]
+        path = []
         res = []
 
         def dfs(node, sum_):
@@ -22,17 +20,13 @@ class Solution(object):
                 return
             
             sum_ += node.val
+            path.append(node.val)
             if not node.left and not node.right and sum_ == targetSum:
                 res.append(path[:])
             
-            if node.left:
-                path.append(node.left.val)
-                dfs(node.left, sum_)
-                path.pop()
-            if node.right:
-                path.append(node.right.val)
-                dfs(node.right, sum_)
-                path.pop()
+            dfs(node.left, sum_)
+            dfs(node.right, sum_)
+            path.pop()
         
         dfs(root, 0)
         return res
