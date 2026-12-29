@@ -11,9 +11,12 @@ class Solution(object):
         :type queries: List[int]
         :rtype: List[int]
         """
-        # 1. dfs for d, h
-        depth = {}
-        height = {}
+        # 1.height of the tree = depth + height
+        # dfs
+        depth = {}#node.val: depth(0, 1, 2...) use parameter, 
+        # depth would not change, so we use it as index behind
+        height = {}#node.val: height(...2, 1, 0) use return
+        
         def dfs(node, d):
             if not node:
                 return -1
@@ -21,28 +24,27 @@ class Solution(object):
             h = 1 + max(dfs(node.left, d + 1), dfs(node.right, d + 1))
             height[node.val] = h
             return h
-
-        # 2. get top2 dict
-        dfs(root, 0)
-        top = defaultdict(list)#depth: d + h, val
-        for val, d in depth.items():
-            top[d].append((d + height[val], val))#key could be invaild -> defaultdict
-            top[d].sort(reverse=True)
-            top[d] = top[d][:2]
         
-        # 3. where is q(1st, 2sd, only item)
+        # 2. keep top 2 height of tree in every depth
+        dfs(root, 0)
+        top2 = defaultdict(list)
+        for val, d in depth.items():
+            top2[d].append((height[val] + d, val))
+            top2[d].sort(reverse=True)
+            top2[d] = top2[d][:2]
+        
+        # 3.query: 1st, 2sd in top2 dict, or the only one in this depth
         res = []
         for q in queries:
             d = depth[q]
-            if top[d][0][1] != q:
-                res.append(top[d][0][0])
+            if q != top2[d][0][1]:
+                res.append(top2[d][0][0])
             else:
-                if len(top[d]) > 1:
-                    res.append(top[d][1][0])
+                if len(top2[d]) > 1:
+                    res.append(top2[d][1][0])
                 else:
-                    res.append(d - 1)#not top[d][0][0] - 1, we delete children from q
+                    res.append(d - 1)
         return res
-
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
