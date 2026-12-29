@@ -6,22 +6,21 @@ class Solution:
             time_to_meeting[t].append((i, j, t))
         
         visited = {0, firstPerson}
-        def dfs(time, graph):
-            q = deque([x for x in graph if x in visited])
-            while q:
-                x = q.popleft()
-                for y in graph[x]:
-                    if y not in visited:
-                        visited.add(y)
-                        q.append(y)                           
-
+        def dfs(x, graph):
+            for y in graph[x]:
+                if y not in visited:
+                    visited.add(y)
+                    dfs(y, graph)                          
          
         for t, meets in time_to_meeting.items():
             graph = defaultdict(list) 
             for i, j, t in meets:
                 graph[i].append(j)
                 graph[j].append(i)
-            dfs(t, graph)
+            
+            for x in graph:
+                if x in visited:
+                    dfs(x, graph)
         
         return [x for x in visited]
 
