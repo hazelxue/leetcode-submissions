@@ -1,17 +1,14 @@
-class Solution(object):
-    def kClosest(self, points, k):
-        """
-        :type points: List[List[int]]
-        :type k: int
-        :rtype: List[List[int]]
-        """
+class Solution:
+    def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:
         heap = []
+        for x, y in points:
+            d = x ** 2 + y ** 2
+            heapq.heappush(heap, (-d, x, y))
+            if len(heap) > k:
+                heapq.heappop(heap)
         res = []
-        for p in points:
-            d = p[0] * p[0] + p[1] * p[1]
-            heapq.heappush(heap, (d, p))
-        for _ in range(k):
-            res.append(heapq.heappop(heap)[1])
+        for d, x, y in heap:
+            res.append([x, y])
         return res
 
 # Synced seamlessly with LeetHub Pro
