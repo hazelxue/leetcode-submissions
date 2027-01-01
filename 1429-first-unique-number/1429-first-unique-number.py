@@ -5,22 +5,20 @@ class FirstUnique(object):
         :type nums: List[int]
         """
         self.nums = nums
-        self.dic = {}
-        self.i = 0
+        self.dict = defaultdict(int)
         for num in self.nums:
-            self.dic[num] = self.dic.get(num, 0) + 1
-
+            self.dict[num] = self.dict.get(num, 0) + 1
+        self.i = 0# where to check next time
 
     def showFirstUnique(self):
         """
         :rtype: int
         """
-        while self.i < len(self.nums) and self.dic[self.nums[self.i]] > 1:
+        while self.i < len(self.nums) and self.dict[self.nums[self.i]] > 1:
             self.i += 1
         if self.i < len(self.nums):
             return self.nums[self.i]
         return -1
-        
 
     def add(self, value):
         """
@@ -28,7 +26,7 @@ class FirstUnique(object):
         :rtype: None
         """
         self.nums.append(value)
-        self.dic[value] = self.dic.get(value, 0) + 1     
+        self.dict[value] = self.dict.get(value, 0) + 1
 
 
 # Your FirstUnique object will be instantiated and called as such:
