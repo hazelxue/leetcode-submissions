@@ -1,17 +1,11 @@
-class Solution(object):
-    def findKthLargest(self, nums, k):
-        """
-        :type nums: List[int]
-        :type k: int
-        :rtype: int
-        """
+class Solution:
+    def findKthLargest(self, nums: list[int], k: int) -> int:
         heap = []
-        for n in nums:
-            if len(heap) < k:
-                heapq.heappush(heap, n)
-            elif heap and heap[0] < n:
-                heapq.heapreplace(heap, n)
-        return heap[0]
+        for num in nums:
+            heapq.heappush(heap, num)
+            if len(heap) > k:
+                heapq.heappop(heap)
+        return heapq.heappop(heap)
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
