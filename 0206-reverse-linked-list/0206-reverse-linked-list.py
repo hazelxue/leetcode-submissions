@@ -12,10 +12,10 @@ class Solution(object):
         prev = None
         cur = head
         while cur:
-            temp = cur.next
+            nxt = cur.next
             cur.next = prev
             prev = cur
-            cur = temp
+            cur = nxt
         return prev
 
 # Synced seamlessly with LeetHub Pro
