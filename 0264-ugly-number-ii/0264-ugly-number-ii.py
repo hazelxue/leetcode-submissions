@@ -1,18 +1,15 @@
-class Solution(object):
-    def nthUglyNumber(self, n):
-        """
-        :type n: int
-        :rtype: int
-        """
+class Solution:
+    def nthUglyNumber(self, n: int) -> int:
+        # 1
+        # 2 3 5
+        # 4 6 10; 6 9 15; ?
         heap = [1]
-        seen = {1}
         for _ in range(n - 1):
-            x = heapq.heappop(heap)
-            for num in [2, 3, 5]:
-                if num * x not in seen:
-                    seen.add(num * x)
-                    heapq.heappush(heap, num * x)
-        return heap[0]
+            small = heapq.heappop(heap)
+            for n in [2, 3, 5]:
+                if small * n not in heap:
+                    heapq.heappush(heap, small * n)
+        return heapq.heappop(heap)
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
