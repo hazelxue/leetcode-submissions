@@ -1,28 +1,24 @@
-class Solution(object):
-    def trapRainWater(self, heightMap):
-        """
-        :type heightMap: List[List[int]]
-        :rtype: int
-        """
+class Solution:
+    def trapRainWater(self, heightMap: list[list[int]]) -> int:
         m, n = len(heightMap), len(heightMap[0])
-        water = 0
-        visited = [[False] * n for _ in range(m)]
-        heap = []#存放墙，每个点一次push 一次Pop
-        #1.外圈
+        heap = [] # wall's height
+        visited = set()
         for i in range(m):
             for j in range(n):
-                if i in [0, m - 1] or j in [0, n - 1]:
-                    visited[i][j] = True
+                if i == 0 or i == m - 1 or j == 0 or j == n - 1:
                     heapq.heappush(heap, (heightMap[i][j], i, j))
-        #2.找墙的最低点
+                    visited.add((i, j))
+        
+        dir_ = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+        water = 0
         while heap:
-            val, i, j = heapq.heappop(heap)
-            for x, y in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
-                nx, ny = i + x, j + y
-                if 0 <= nx < m and 0 <= ny < n and not visited[nx][ny]:
-                    visited[nx][ny] = True
-                    heapq.heappush(heap, (max(heightMap[nx][ny], val), nx, ny))#这里墙要更新，取高的
-                    water += max(0, val - heightMap[nx][ny])
+            h, x, y = heapq.heappop(heap)
+            for ni, nj in dir_:
+                nx, ny = x + ni, y + nj
+                if 0 <= nx < m and 0 <= ny < n and (nx, ny) not in visited:
+                    water += max(0, h - heightMap[nx][ny])
+                    visited.add((nx, ny))
+                    heapq.heappush(heap, (max(h, heightMap[nx][ny]), nx, ny))
         return water
 
 # Synced seamlessly with LeetHub Pro
