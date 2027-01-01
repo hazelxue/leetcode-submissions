@@ -1,26 +1,22 @@
 # Definition for singly-linked list.
-# class ListNode(object):
+# class ListNode:
 #     def __init__(self, val=0, next=None):
 #         self.val = val
 #         self.next = next
-class Solution(object):
-    def deleteDuplicates(self, head):
-        """
-        :type head: Optional[ListNode]
-        :rtype: Optional[ListNode]
-        """
-        dummy = ListNode(next = head)
-        pre = dummy
+class Solution:
+    def deleteDuplicates(self, head: ListNode | None) -> ListNode | None:
+        dummy_head = ListNode(next=head)
+        prev = dummy_head
         cur = head
         while cur:
-            if cur.next and cur.val == cur.next.val:
-                while cur.next and cur.val == cur.next.val:
+            if cur.next and cur.next.val == cur.val:
+                while cur.next and cur.next.val == cur.val:
                     cur = cur.next
-                pre.next = cur.next#此时不移动pre 因为cur没有验证是否合法
+                prev.next = cur.next
             else:
-                pre = pre.next
-            cur = cur.next         
-        return dummy.next
+                prev = prev.next
+            cur = cur.next
+        return dummy_head.next
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
